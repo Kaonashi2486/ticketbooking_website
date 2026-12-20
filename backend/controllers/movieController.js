@@ -39,7 +39,7 @@ export const addReview = async (req, res) => {
 // Update movie details
 export const updateMovie = async (req, res) => {
     try {
-        const updatedMovie = await Movie.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        const updatedMovie = await Movie.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
         if (!updatedMovie) return res.status(404).json({ message: 'Movie not found' });
         res.status(200).json({ message: 'Movie updated', updatedMovie });
     } catch (error) {

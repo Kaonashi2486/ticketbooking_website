@@ -1,4 +1,5 @@
 import Booking from '../models/Booking.js';
+import '../models/Payment.js';
 
 // Get all bookings for a user
 export const getUserBookings = async (req, res) => {
@@ -35,7 +36,7 @@ export const createBooking = async (req, res) => {
 // Update booking status (e.g., cancel a booking)
 export const updateBookingStatus = async (req, res) => {
     try {
-        const updatedBooking = await Booking.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        const updatedBooking = await Booking.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
         if (!updatedBooking) return res.status(404).json({ message: 'Booking not found' });
         res.status(200).json(updatedBooking);
     } catch (error) {

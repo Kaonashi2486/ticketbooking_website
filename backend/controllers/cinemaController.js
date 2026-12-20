@@ -35,7 +35,7 @@ export const createCinema = async (req, res) => {
 // Update a cinema
 export const updateCinema = async (req, res) => {
     try {
-        const updatedCinema = await Cinema.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        const updatedCinema = await Cinema.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
         if (!updatedCinema) return res.status(404).json({ message: 'Cinema not found' });
         res.status(200).json(updatedCinema);
     } catch (error) {
