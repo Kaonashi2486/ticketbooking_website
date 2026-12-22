@@ -6,7 +6,7 @@ import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 
 interface ExpandableCardProps {
-  children: React.ReactNode
+  children?: React.ReactNode
   className?: string
   expandedClassName?: string
   cardTitle: React.ReactNode

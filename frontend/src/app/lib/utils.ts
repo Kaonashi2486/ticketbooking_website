@@ -155,8 +155,8 @@ export function areSeatsAdjacent(seats: Seat[]): boolean {
 }
 
 // Filter movies by various criteria
-export function filterMovies(
-  movies: any[],
+export function filterMovies<T extends { language: string; genres: string[]; formats: string[]; rating: number; minPrice: number }>(
+  movies: T[],
   filters: {
     language?: string[]
     genre?: string[]
@@ -164,7 +164,7 @@ export function filterMovies(
     rating?: number
     price?: [number, number] // min, max
   },
-): any[] {
+): T[] {
   return movies.filter((movie) => {
     // Filter by language
     if (filters.language && filters.language.length > 0) {
@@ -209,11 +209,11 @@ export function filterMovies(
 }
 
 // Sort movies by different criteria
-export function sortMovies(
-  movies: any[],
+export function sortMovies<T extends { popularity: number; rating: number; releaseDate: string | number | Date; title: string }>(
+  movies: T[],
   sortBy: "popularity" | "rating" | "releaseDate" | "alphabetical",
   order: "asc" | "desc" = "desc",
-): any[] {
+): T[] {
   const sortedMovies = [...movies]
 
   switch (sortBy) {
